@@ -1,4 +1,3 @@
-"""Unit tests for MARS 2099 (mars_mission.py)."""
 import io
 import unittest
 from contextlib import redirect_stdout
@@ -73,6 +72,13 @@ class TestPerformAction(unittest.TestCase):
         self.assertFalse(stats["supply_kit"])
         self.assertEqual(stats["oxygen"], 70)
         self.assertEqual(stats["energy"], 70)
+
+    def test_unknown_action_does_nothing(self):
+        stats = make_stats()
+        with redirect_stdout(io.StringIO()):
+            ok = mars_mission.perform_action("9", stats)
+        self.assertFalse(ok)
+        self.assertEqual(stats, make_stats())
 
 
 class TestTriggerEvent(unittest.TestCase):
@@ -161,7 +167,6 @@ class TestFinishMission(unittest.TestCase):
 
 class TestMainGameFlow(unittest.TestCase):
     def test_full_5_day_mission_success(self):
-        # 5 days: each day pick action "1" (explore) and event choice "1"
         inputs = ["9", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1"]
         buf = io.StringIO()
         with patch("builtins.input", side_effect=inputs), \
@@ -173,10 +178,7 @@ class TestMainGameFlow(unittest.TestCase):
         self.assertIn("ไม่พบคำสั่งนี้", output)
         self.assertIn("MISSION COMPLETE", output)
 
-    def test_early_mission_failure_when_oxygen_reaches_zero(self):
-        # Day 1: action 1 (-15 O2), then repeated storm choice 1 (-5 O2) won't reach 0 in 1 day,
-        # so simulate 5 days of exploring + storm to drain O2, or test energy draining to 0.
-        # Day 1-5: explore (-15 O2, -8 Energy) + ice choice 2 (-10 Energy) => Energy drains quickly
+    def test_early_mission_failure_when_energy_reaches_zero(self):
         inputs = ["1", "2"] * 4
         buf = io.StringIO()
         with patch("builtins.input", side_effect=inputs), \

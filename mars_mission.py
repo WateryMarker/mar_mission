@@ -1,4 +1,3 @@
-"""MARS 2099: a small terminal mission-control game."""
 import random
 import sys
 
@@ -100,7 +99,7 @@ def perform_action(choice, stats):
         stats["oxygen"] -= 8
         stats["energy"] = min(100, stats["energy"] + 25)
         show_result("ชาร์จพลังงานจากแสงอาทิตย์สำเร็จ แดดบนดาวอังคารก็มีประโยชน์")
-    else:
+    elif choice == "4":
         if not stats["supply_kit"]:
             show_result("กล่องเสบียงถูกใช้ไปแล้ว เก็บไว้ในความทรงจำแทนละกัน", "warning")
             return False
@@ -108,6 +107,9 @@ def perform_action(choice, stats):
         change_resource(stats, "oxygen", 20)
         change_resource(stats, "energy", 20)
         show_result("เปิดกล่องเสบียงฉุกเฉิน! เจอออกซิเจนกับแบตเตอรี่ และลูกอมเก่า 1 เม็ด")
+    else:
+        show_result("ไม่พบคำสั่งนี้ ลองเลือกใหม่อีกครั้ง", "warning")
+        return False
 
     return True
 
@@ -172,11 +174,19 @@ def finish_mission(stats, failed=False):
         rank = "F"
         show_result("MISSION FAILED: ระบบยานขัดข้อง ติดต่อโลกไม่ได้", "danger")
     elif stats["samples"] >= 3:
-        rank = "S" if score >= 110 else "A" if score >= 85 else "B"
+        if score >= 110:
+            rank = "S"
+        elif score >= 85:
+            rank = "A"
+        else:
+            rank = "B"
         show_result("MISSION COMPLETE: ภารกิจสำเร็จ!")
         print("นักวิทยาศาสตร์บนโลกดีใจมาก ส่วนคุณได้กลับบ้านไปนอน")
     else:
-        rank = "C" if score >= 60 else "D"
+        if score >= 60:
+            rank = "C"
+        else:
+            rank = "D"
         show_result("MISSION INCOMPLETE: กลับโลกได้ แต่ลืมเก็บตัวอย่างหิน", "warning")
         print("นักวิทยาศาสตร์ฝากถามว่า... ออกไปทำอะไรตั้ง 5 sols?")
 

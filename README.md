@@ -1,4 +1,4 @@
-# mar_mission — MARS 2099 Mission Control Terminal Game
+# mars_mission — MARS 2099 Mission Control Terminal Game
 
 โปรเจกต์เกมจำลองการเอาชีวิตรอดและบริหารทรัพยากรบนดาวอังคารในรูปแบบ Terminal พัฒนาด้วยภาษา Python สำหรับรายวิชา **CSS111**
 
@@ -10,21 +10,21 @@
 
 ในแต่ละวันผู้เล่นจะได้เลือกปฏิบัติการ 1 อย่าง จากนั้นจะต้องรับมือกับเหตุการณ์สุ่ม (Random Event) ก่อนจบรอบวัน
 
-## โครงสร้างไฟล์
-- `mars_mission.py` — Source Code หลักของเกม
-- `test_mars_mission.py` — ชุดทดสอบอัตโนมัติ (Unit Tests & Integration Tests)
-- `README.md` — คู่มือการใช้งานและรายละเอียดโปรเจกต์
-- `REPORT.md` — รายงานสรุปโครงงาน
-
 ## ความต้องการของระบบ
 - Python 3.8 ขึ้นไป (ใช้เฉพาะ Standard Library: `random`, `sys`, `unittest`, `io`, `contextlib`)
 
-## วิธีรันโปรแกรม
+## วิธีใช้งาน
+
+เปิดเกมจากโฟลเดอร์หลักของโปรเจกต์ด้วยคำสั่ง:
+
 ```bash
-python3 mars_mission.py
+python3 project/mars_mission.py
 ```
 
-## วิธีรัน Test Case
+รันชุดทดสอบด้วยคำสั่ง:
+
 ```bash
-python3 -m unittest test_mars_mission.py -v
+python3 -m unittest discover -s project -p "test_*.py"
 ```
+
+ในแต่ละวันให้เลือกคำสั่ง 1–4 แล้วเลือกวิธีรับมือกับเหตุการณ์ที่เกิดขึ้น หลังครบ 5 sols โปรแกรมจะแสดงคะแนนและ Rank ของภารกิจ
